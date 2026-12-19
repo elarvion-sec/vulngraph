@@ -1,0 +1,170 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "GQLProbe",
+          "version": "2.0.0",
+          "rules": [
+            {
+              "id": "GQ-001",
+              "name": "Introspection exposure"
+            },
+            {
+              "id": "GQ-002",
+              "name": "Introspection bypass"
+            },
+            {
+              "id": "GQ-010",
+              "name": "Schema recovery / field guessing"
+            },
+            {
+              "id": "GQ-026",
+              "name": "Debug / GraphiQL exposure"
+            },
+            {
+              "id": "GQ-027",
+              "name": "Engine fingerprint"
+            },
+            {
+              "id": "GQ-003",
+              "name": "Query depth controls"
+            },
+            {
+              "id": "GQ-004",
+              "name": "Array batching controls"
+            },
+            {
+              "id": "GQ-005",
+              "name": "Alias overloading"
+            },
+            {
+              "id": "GQ-006",
+              "name": "Field duplication"
+            },
+            {
+              "id": "GQ-007",
+              "name": "Directive overloading"
+            },
+            {
+              "id": "GQ-029",
+              "name": "Pagination limits"
+            },
+            {
+              "id": "GQ-008",
+              "name": "Unauthorized field access"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-020",
+              "name": "BFLA"
+            },
+            {
+              "id": "GQ-021",
+              "name": "Field-level authorization"
+            },
+            {
+              "id": "GQ-011",
+              "name": "Mutation authorization"
+            },
+            {
+              "id": "GQ-014",
+              "name": "GET transport"
+            },
+            {
+              "id": "GQ-023",
+              "name": "CORS"
+            },
+            {
+              "id": "GQ-025",
+              "name": "Cache separation"
+            },
+            {
+              "id": "GQ-024",
+              "name": "CSRF / cookie posture"
+            },
+            {
+              "id": "GQ-017",
+              "name": "Subscription security"
+            },
+            {
+              "id": "GQ-018",
+              "name": "Persisted queries"
+            },
+            {
+              "id": "GQ-015",
+              "name": "Argument injection / error leakage"
+            },
+            {
+              "id": "GQ-019",
+              "name": "File-upload security"
+            },
+            {
+              "id": "GQ-028",
+              "name": "Federation entity authorization"
+            },
+            {
+              "id": "GQ-030",
+              "name": "Tenant isolation"
+            },
+            {
+              "id": "GQ-012",
+              "name": "Expensive query / timing"
+            },
+            {
+              "id": "GQ-016",
+              "name": "Rate-limit observation"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GQ-010",
+          "level": "warning",
+          "message": {
+            "text": "Schema recovery / field guessing: field suggestions leaked: ['user']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:44347/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-028",
+          "level": "warning",
+          "message": {
+            "text": "Federation entity authorization: [REDACTED] SDL exposed anonymously; entity auth held in this check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:44347/graphql"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

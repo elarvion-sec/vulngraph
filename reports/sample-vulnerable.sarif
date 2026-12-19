@@ -1,0 +1,558 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "GQLProbe",
+          "version": "2.0.0",
+          "rules": [
+            {
+              "id": "GQ-001",
+              "name": "Introspection exposure"
+            },
+            {
+              "id": "GQ-002",
+              "name": "Introspection bypass"
+            },
+            {
+              "id": "GQ-010",
+              "name": "Schema recovery / field guessing"
+            },
+            {
+              "id": "GQ-026",
+              "name": "Debug / GraphiQL exposure"
+            },
+            {
+              "id": "GQ-027",
+              "name": "Engine fingerprint"
+            },
+            {
+              "id": "GQ-013",
+              "name": "Sensitive-field exposure"
+            },
+            {
+              "id": "GQ-022",
+              "name": "Mass assignment (structural)"
+            },
+            {
+              "id": "GQ-029",
+              "name": "Pagination limits"
+            },
+            {
+              "id": "GQ-003",
+              "name": "Query depth controls"
+            },
+            {
+              "id": "GQ-004",
+              "name": "Array batching controls"
+            },
+            {
+              "id": "GQ-005",
+              "name": "Alias overloading"
+            },
+            {
+              "id": "GQ-006",
+              "name": "Field duplication"
+            },
+            {
+              "id": "GQ-007",
+              "name": "Directive overloading"
+            },
+            {
+              "id": "GQ-029",
+              "name": "Pagination limits"
+            },
+            {
+              "id": "GQ-008",
+              "name": "Unauthorized field access"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-009",
+              "name": "BOLA / IDOR"
+            },
+            {
+              "id": "GQ-020",
+              "name": "BFLA"
+            },
+            {
+              "id": "GQ-021",
+              "name": "Field-level authorization"
+            },
+            {
+              "id": "GQ-011",
+              "name": "Mutation authorization"
+            },
+            {
+              "id": "GQ-013",
+              "name": "Sensitive-field exposure"
+            },
+            {
+              "id": "GQ-014",
+              "name": "GET transport"
+            },
+            {
+              "id": "GQ-024",
+              "name": "CSRF / cookie posture"
+            },
+            {
+              "id": "GQ-023",
+              "name": "CORS"
+            },
+            {
+              "id": "GQ-025",
+              "name": "Cache separation"
+            },
+            {
+              "id": "GQ-024",
+              "name": "CSRF / cookie posture"
+            },
+            {
+              "id": "GQ-017",
+              "name": "Subscription security"
+            },
+            {
+              "id": "GQ-018",
+              "name": "Persisted queries"
+            },
+            {
+              "id": "GQ-015",
+              "name": "Argument injection / error leakage"
+            },
+            {
+              "id": "GQ-019",
+              "name": "File-upload security"
+            },
+            {
+              "id": "GQ-028",
+              "name": "Federation entity authorization"
+            },
+            {
+              "id": "GQ-030",
+              "name": "Tenant isolation"
+            },
+            {
+              "id": "GQ-012",
+              "name": "Expensive query / timing"
+            },
+            {
+              "id": "GQ-016",
+              "name": "Rate-limit observation"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GQ-001",
+          "level": "error",
+          "message": {
+            "text": "Introspection exposure: anonymous introspection returned __schema with 19 types"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-010",
+          "level": "warning",
+          "message": {
+            "text": "Schema recovery / field guessing: field suggestions leaked: ['user']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-026",
+          "level": "warning",
+          "message": {
+            "text": "Debug / GraphiQL exposure: GraphQL IDE exposed at /graphiql"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-013",
+          "level": "warning",
+          "message": {
+            "text": "Sensitive-field exposure: sensitive-named schema fields (heuristic, not proof): ['Project.tenantId', 'Query.adminUsers', 'UpdateProfileInput.role', 'UpdateProfileInput.isAdmin', 'UpdateProfileInput.tenantId', 'User.role', 'User.tenantId', 'User.passwordHash', 'User.internalNotes']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-022",
+          "level": "warning",
+          "message": {
+            "text": "Mass assignment (structural): sensitive mutation input fields (structural only, no dynamic role change attempted): ['UpdateProfileInput.role', 'UpdateProfileInput.isAdmin', 'UpdateProfileInput.tenantId']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-029",
+          "level": "warning",
+          "message": {
+            "text": "Pagination limits: list fields without pagination args (heuristic): ['Organization.members', 'Query.adminUsers', 'Query._entities', 'User.friends']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-003",
+          "level": "warning",
+          "message": {
+            "text": "Query depth controls: depth 20 accepted in bounded ladder; no refusal observed up to probe cap"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-004",
+          "level": "warning",
+          "message": {
+            "text": "Array batching controls: batch of 20 executed; quota counting not evidenced"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-005",
+          "level": "warning",
+          "message": {
+            "text": "Alias overloading: 50 aliases executed without refusal"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-008",
+          "level": "error",
+          "message": {
+            "text": "Unauthorized field access: anonymous data returned for ['users']"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-009",
+          "level": "error",
+          "message": {
+            "text": "BOLA / IDOR: root user: lower-privileged profile lab (id=1) received data: {\"user\": {\"id\": \"2\", \"name\": \"Bob Lab\", \"email\": \"bob@lab.invalid\", \"tenantId\": \"org-b\"}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-009",
+          "level": "error",
+          "message": {
+            "text": "BOLA / IDOR: node: lower-privileged profile lab (id=1) received data: {\"node\": {\"id\": \"2\", \"email\": \"bob@lab.invalid\"}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-009",
+          "level": "error",
+          "message": {
+            "text": "BOLA / IDOR: nested friends: lower-privileged profile lab (id=1) received data: {\"me\": {\"friends\": [{\"id\": \"2\", \"email\": \"bob@lab.invalid\", \"tenantId\": \"org-b\"}]}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-020",
+          "level": "error",
+          "message": {
+            "text": "BFLA: adminUsers: lower-privileged profile lab (id=1) received data: {\"adminUsers\": [{\"id\": \"1\", \"email\": \"alice@lab.invalid\", \"role\": \"user\"}, {\"id\": \"2\", \"email\": \"bob@lab.invalid\", \"role\": \"user\"}, {\"id\": \"3\", \"email\": \"admin@lab.invalid\", \"role\": \"admin\"}]}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-021",
+          "level": "error",
+          "message": {
+            "text": "Field-level authorization: [REDACTED] lower-privileged profile lab (id=1) received data: {\"user\": {\"id\": \"2\", \"passwordHash\": \"lab-hash-bob\", \"internalNotes\": \"bob private\"}}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-011",
+          "level": "error",
+          "message": {
+            "text": "Mutation authorization: [REDACTED] harmless mutation ping executed anonymously"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-013",
+          "level": "error",
+          "message": {
+            "text": "Sensitive-field exposure: passwordHash returned anonymously (value redacted in evidence)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-014",
+          "level": "error",
+          "message": {
+            "text": "GET transport: mutation executed over GET"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-024",
+          "level": "error",
+          "message": {
+            "text": "CSRF / cookie posture: GET mutation + cookie posture creates CSRF exposure"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-023",
+          "level": "error",
+          "message": {
+            "text": "CORS: CORS ACAO=* with credentials=true"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-025",
+          "level": "warning",
+          "message": {
+            "text": "Cache separation: authenticated response Cache-Control=public, max-age=60"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-024",
+          "level": "warning",
+          "message": {
+            "text": "CSRF / cookie posture: session cookie without SameSite (potential, needs browser CSRF proof)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-015",
+          "level": "error",
+          "message": {
+            "text": "Argument injection / error leakage: safe quote payload leaked raw error: SQL syntax error near 'x'' at /srv/app/db.py:42"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-019",
+          "level": "error",
+          "message": {
+            "text": "File-upload security: inert file upload accepted anonymously"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GQ-028",
+          "level": "error",
+          "message": {
+            "text": "Federation entity authorization: [REDACTED] returned other user via entity path; _service exposed=True"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:38391/graphql"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
