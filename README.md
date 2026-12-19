@@ -20,16 +20,62 @@ gqlprobe doctor
 ```
 Windows: `py -m venv .venv`, `.venv\Scripts\activate`, `pip install -e .`
 
-## Lab + scan
+## Practical demo — Terminal 1 and Terminal 2
+
+**Terminal 1 = target lab only.** Start the practice GraphQL API and leave it running.
+Do not type scan commands here.
+
 ```bash
-gqlprobe lab start vulnerable --port 4000   # terminal 1
-gqlprobe scan http://127.0.0.1:4000/graphql --lab-profile alice --format json -o reports/vuln.json
-gqlprobe lab start hardened --port 4001
-gqlprobe scan http://127.0.0.1:4001/graphql --lab-profile alice
-gqlprobe probes list
-gqlprobe schema discover http://127.0.0.1:4000/graphql --output baseline.json
-gqlprobe analyze complexity '{ me { id friends { id } } }'
-python -m pytest -q
+cd vulngraph
+source .venv/bin/activate
+vulngraph lab start vulnerable --port 4000
+```
+
+**Terminal 2 = VulnGraph scan and results.** Open a new terminal window/tab:
+
+```bash
+cd vulngraph
+source .venv/bin/activate
+vulngraph scan http://127.0.0.1:4000/graphql --lab-profile alice --format json -o reports/vuln.json
+```
+
+### How to see findings
+
+The scan result prints directly in **Terminal 2**: score/grade, confirmed, likely,
+potential and informational findings, severity, evidence and fix recommendations.
+The same result is saved as a report file. View it any time with:
+
+```bash
+cat reports/vuln.json
+ls reports/
+```
+
+### Compare with the hardened lab
+
+In Terminal 1, stop the vulnerable lab with `Ctrl+C`, then start the hardened lab:
+
+```bash
+vulngraph lab start hardened --port 4001
+```
+
+In Terminal 2, scan it:
+
+```bash
+vulngraph scan http://127.0.0.1:4001/graphql --lab-profile alice
+```
+
+Expected demo difference: vulnerable lab scores low (0/100 F in the verified demo)
+and hardened lab scores high (100/100 A), proving the checks detect a real
+security difference. Full screenshots and explanation:
+`docs/pdf/VulnGraph-Practical-Demo-Report.pdf`.
+
+### More commands
+
+```bash
+vulngraph probes list
+vulngraph schema discover http://127.0.0.1:4000/graphql --output baseline.json
+vulngraph analyze complexity '{ me { id friends { id } } }'
+python3 -m pytest -q
 ```
 Exit codes: 0 clean, 1 confirmed/likely findings, 2 usage/scope, 3 endpoint failure, 4 internal.
 Unreachable target = exit 3 with no false findings (v1.2 bug fixed).
