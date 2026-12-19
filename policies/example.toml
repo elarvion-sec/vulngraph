@@ -1,0 +1,12 @@
+[gqlprobe]
+timeout = 10.0
+max_requests = 300
+safety_profile = "safe-active"
+allowed_hosts = ["127.0.0.1", "localhost"]
+authorized = false
+[gqlprobe.profiles.user_a]
+token_env = "GQLPROBE_USER_A_TOKEN"
+[gqlprobe.profiles.user_b]
+token_env = "GQLPROBE_USER_B_TOKEN"
+[gqlprobe.profiles.administrator]
+token_env = "GQLPROBE_ADMIN_TOKEN"
