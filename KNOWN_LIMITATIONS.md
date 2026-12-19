@@ -1,0 +1,11 @@
+# VulnGraph known limitations
+- WS (graphql-transport-ws / legacy) and SSE live clients: NOT implemented; subscription check is HTTP-level informational. Optional ws extra declared.
+- No real Apollo/Strawberry/Hot Chocolate fixtures; lab is graphql-core execution only.
+- Federation: lab _service/_entities only, no real gateway.
+- Windows/macOS: code is cross-platform Python, not device-verified here.
+- Concurrency: sequential conservative default; --jobs accepted, parallel execution not implemented.
+- CVSS scoring: not implemented; context severity + confidence used.
+- PDF report: not implemented (optional in prompt).
+- Ruff: 23 style warnings remain. Bandit: 4 low + 1 medium (unverified TLS only if explicitly disabled in config).
+- Authz object IDs: lab-style defaults (1/2); real engagements must configure approved test records.
+- Original v1.2 is not included in this public repository; 2.0 docs use neutral GQLProbe / ELARVION branding.
